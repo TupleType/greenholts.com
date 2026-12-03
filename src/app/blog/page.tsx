@@ -1,5 +1,4 @@
-import { Suspense } from "react";
-import { BlogIndex, TaggedBlogIndex } from "@/components/blog/blog-index";
+import { BlogIndex } from "@/components/blog/blog-index";
 import { BLOG_POSTS, BLOG_CONFIG } from "@/data/blog";
 import { DATA } from "@/data/resume";
 import { Metadata } from "next";
@@ -83,12 +82,6 @@ const heading = (
   </div>
 );
 
-// The tag is read in the browser so /blog prerenders; the fallback is the
-// prerendered HTML, listing every post.
 export default function BlogPage() {
-  return (
-    <Suspense fallback={<BlogIndex posts={posts}>{heading}</BlogIndex>}>
-      <TaggedBlogIndex posts={posts}>{heading}</TaggedBlogIndex>
-    </Suspense>
-  );
+  return <BlogIndex posts={posts} heading={heading} />;
 }

@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { TaggedBlogIndex } from "@/components/blog/blog-index";
+import { BlogIndex } from "@/components/blog/blog-index";
 import type { BlogData } from "@/data/blog";
 import React from "react";
 
@@ -64,23 +64,30 @@ afterEach(() => {
   process.env.TZ = originalTz;
 });
 
-describe("TaggedBlogIndex", () => {
+describe("BlogIndex", () => {
   it("shows every post when no tag is in the URL", () => {
-    render(<TaggedBlogIndex posts={posts} />);
+    render(<BlogIndex posts={posts} heading="Blog" />);
     expect(screen.getByText("Worm")).toBeInTheDocument();
     expect(screen.getByText("Goat")).toBeInTheDocument();
   });
 
   it("shows only the posts with the tag in the URL", () => {
     search = "tag=Malware";
-    render(<TaggedBlogIndex posts={posts} />);
+    render(<BlogIndex posts={posts} heading="Blog" />);
     expect(screen.getByText("Worm")).toBeInTheDocument();
     expect(screen.queryByText("Goat")).not.toBeInTheDocument();
   });
 
+  it("shows every post when the tag in the URL is empty", () => {
+    search = "tag=";
+    render(<BlogIndex posts={posts} heading="Blog" />);
+    expect(screen.getByText("Worm")).toBeInTheDocument();
+    expect(screen.getByText("Goat")).toBeInTheDocument();
+  });
+
   it("shows the publish date as written, whatever the visitor's timezone", () => {
     process.env.TZ = "America/Los_Angeles";
-    render(<TaggedBlogIndex posts={posts} />);
+    render(<BlogIndex posts={posts} heading="Blog" />);
     expect(screen.getByText("March 20, 2025")).toBeInTheDocument();
   });
 });
